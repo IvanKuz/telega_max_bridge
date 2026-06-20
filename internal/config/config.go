@@ -39,9 +39,9 @@ type Config struct {
 // Чтобы их получить, нужно зайти на https://my.telegram.org,
 // создать приложение и скопировать api_id и api_hash.
 type TelegramConfig struct {
-	APIID       int    `yaml:"api_id"`        // Числовой ID приложения (выдаётся Telegram)
-	APIHash     string `yaml:"api_hash"`      // Строковый хеш приложения (секретный ключ)
-	SessionFile string `yaml:"session_file"`  // Путь к файлу сессии (хранит данные авторизации)
+	APIID       int    `yaml:"api_id"`       // Числовой ID приложения (выдаётся Telegram)
+	APIHash     string `yaml:"api_hash"`     // Строковый хеш приложения (секретный ключ)
+	SessionFile string `yaml:"session_file"` // Путь к файлу сессии (хранит данные авторизации)
 }
 
 // MaxConfig — настройки для подключения к MAX Bot API.

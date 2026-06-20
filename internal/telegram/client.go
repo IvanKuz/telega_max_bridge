@@ -53,12 +53,12 @@ type MessageHandler func(ctx context.Context, msg IncomingMessage)
 
 // Client — наш Telegram-клиент.
 type Client struct {
-	apiID       int            // ID приложения Telegram (получается на my.telegram.org)
-	apiHash     string         // Хеш приложения Telegram (секретный ключ)
-	sessionFile string         // Путь к файлу, где хранится сессия (данные авторизации)
+	apiID       int              // ID приложения Telegram (получается на my.telegram.org)
+	apiHash     string           // Хеш приложения Telegram (секретный ключ)
+	sessionFile string           // Путь к файлу, где хранится сессия (данные авторизации)
 	chatIDs     map[int64]string // Карта отслеживаемых чатов: ID → имя
-	handler     MessageHandler // Callback-функция, вызываемая при новом сообщении
-	mu          sync.RWMutex   // Мьютекс для безопасного доступа к api из разных горутин
+	handler     MessageHandler   // Callback-функция, вызываемая при новом сообщении
+	mu          sync.RWMutex     // Мьютекс для безопасного доступа к api из разных горутин
 	client      *telegram.Client // Основной клиент библиотеки gotd
 	api         *tg.Client       // Низкоуровневый API-клиент для прямых вызовов к Telegram
 }
@@ -138,7 +138,7 @@ func (c *Client) Run(ctx context.Context) error {
 		// (например, при отправке сообщений), и если они прочтут nil — будет паника.
 		c.mu.Lock()
 		c.api = tg.NewClient(c.client) // Создаём низкоуровневый API-клиент
-		c.mu.Unlock() // Разблокируем — теперь другие горутины могут читать c.api
+		c.mu.Unlock()                  // Разблокируем — теперь другие горутины могут читать c.api
 		slog.Info("telegram client connected")
 
 		// Получаем информацию о «себе» (текущем авторизованном пользователе).
@@ -220,7 +220,7 @@ func (c *Client) SendMessage(ctx context.Context, chatID int64, text string) err
 	// RLock позволяет нескольким горутинам читать одновременно,
 	// но блокирует запись, пока хотя бы один читатель активен.
 	c.mu.RLock()
-	api := c.api // Копируем указатель в локальную переменную
+	api := c.api   // Копируем указатель в локальную переменную
 	c.mu.RUnlock() // Сразу разблокируем — нам нужен только указатель
 
 	// Если api == nil, значит клиент ещё не подключился (Run() не завершился).

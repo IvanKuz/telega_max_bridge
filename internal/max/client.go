@@ -73,8 +73,8 @@ func (c *Client) SendMessage(ctx context.Context, chatID int64, text string) (*M
 	// NewMessage() создаёт пустое сообщение, SetChat() и SetText() заполняют поля.
 	// Цепочка вызовов (method chaining) — каждый метод возвращает тот же объект.
 	msg := maxbot.NewMessage().
-		SetChat(chatID).  // Указываем, в какой чат отправить
-		SetText(text)     // Указываем текст сообщения
+		SetChat(chatID). // Указываем, в какой чат отправить
+		SetText(text)    // Указываем текст сообщения
 
 	// SendWithResult отправляет сообщение и ждёт результат.
 	// В отличие от Send(), возвращает данные отправленного сообщения.
